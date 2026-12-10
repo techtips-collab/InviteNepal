@@ -1,0 +1,14 @@
+rules_version = '2';
+service cloud.firestore {
+ match /databases/{database}/documents {
+  function signedIn(){return request.auth != null;}
+  function isAdmin(){return signedIn() && request.auth.uid == "REPLACE_WITH_ADMIN_UID";}
+  match /admins/{uid}{allow read: if isAdmin() && request.auth.uid==uid;allow write:false;}
+  match /users/{userId}{allow create: if signedIn() && request.resource.data.uid==request.auth.uid && request.resource.data.role=="customer";allow read: if isAdmin() || (signedIn() && resource.data.uid==request.auth.uid);allow update: if signedIn() && resource.data.uid==request.auth.uid && request.resource.data.uid==resource.data.uid && request.resource.data.role==resource.data.role;allow delete: if isAdmin();}
+  match /templates/{templateId}{allow read: if resource.data.active==true || isAdmin();allow create,update,delete: if isAdmin();}
+  match /invitations/{invitationId}{allow create: if signedIn() && request.resource.data.ownerUid==request.auth.uid && request.resource.data.status=="draft";allow read: if isAdmin() || (signedIn() && resource.data.ownerUid==request.auth.uid) || resource.data.status=="published";allow update: if isAdmin() || (signedIn() && resource.data.ownerUid==request.auth.uid && request.resource.data.ownerUid==resource.data.ownerUid && request.resource.data.status in ["draft","published"]);allow delete: if isAdmin() || (signedIn() && resource.data.ownerUid==request.auth.uid && resource.data.status=="draft");}
+  match /rsvps/{rsvpId}{allow create: if request.resource.data.keys().hasOnly(["invitationId","guestName","phone","attendance","message","createdAt"]) && request.resource.data.keys().hasAll(["invitationId","guestName","attendance","createdAt"]) && request.resource.data.guestName is string && request.resource.data.guestName.size()>=2 && request.resource.data.guestName.size()<=80 && request.resource.data.invitationId is string && request.resource.data.invitationId.size()<=100 && request.resource.data.attendance in ["yes","no","maybe"] && request.resource.data.createdAt==request.time;allow read,update,delete: if isAdmin();}
+  match /settings/{id}{allow read:if isAdmin();allow write:if isAdmin();}
+  match /{document=**}{allow read,write:if false;}
+ }
+}
