@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101b35"><title>Admin Login | InviteNepal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body class="auth-page">
+  <main class="auth-shell">
+    <div class="auth-top"><a class="brand auth-brand" href="../"><span class="brand-mark">✦</span><span>Digital <b>Invitation</b></span></a><button class="language-toggle" id="languageToggle" type="button">नेपाली</button></div>
+    <section class="auth-card">
+      <div class="auth-symbol">✦</div>
+      <span class="eyebrow">ADMIN WORKSPACE</span>
+      <h1 data-i18n="welcomeBack">Welcome back</h1>
+      <p class="muted" data-i18n="loginIntro">Sign in to manage your digital invitations.</p>
+      <form id="loginForm">
+        <label for="email" data-i18n="emailLabel">Email address</label>
+        <input id="email" name="email" type="email" autocomplete="username" placeholder="admin@example.com" required>
+        <label for="password" data-i18n="passwordLabel">Password</label>
+        <div class="password-wrap"><input id="password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required minlength="6"><button type="button" id="togglePassword" aria-label="Show password">Show</button></div>
+        <button class="button button-primary button-full" id="loginButton" type="submit"><span data-i18n="signIn">Sign in</span><span>↗</span></button>
+        <p class="form-message" id="formMessage" role="status" aria-live="polite"></p>
+      </form>
+      <div class="auth-note"><span>🔒</span><span data-i18n="secureNote">Private admin access. Guest accounts are not available.</span></div>
+    </section>
+    <p class="auth-back"><a href="../">← <span data-i18n="backHome">Back to website</span></a></p>
+  </main>
+  <script type="module" src="../i18n.js"></script>
+  <script type="module" src="../login.js"></script>
+</body>
+</html>
