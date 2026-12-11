@@ -44,3 +44,7 @@ Upload the contents of this folder to the repository root, commit, then enable S
 - Firestore rules must be tested in Firebase Rules Playground/Emulator before production. Enable Firebase App Check and configure quotas/alerts before public launch.
 - Customer account registration is open; admin role is never assigned by the client. Admin UID is configured only by the site owner.
 - Template demo cards use local sample data until real active template documents are created in Firestore.
+
+
+## InviteNepal deployment note
+This package places styles.css and JavaScript modules in the repository root to match a flat-root deployment. Keep admin/ as a folder. Do not upload only index.html; upload the entire project structure. Before deployment, edit firebase-config.js and set your Firebase web config and ADMIN_UID.
